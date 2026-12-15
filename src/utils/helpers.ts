@@ -55,6 +55,11 @@ export function formatAge(timestamp: number, now = Date.now()): string {
   return `${minutes}m ago`
 }
 
+export function chartClock(now: number, windowMs: number): number {
+  const bucketMs = windowMs / BUCKETS
+  return now - (now % bucketMs)
+}
+
 export function windowLabel(windowMs: number): string {
   return TIME_WINDOWS.find((item) => item.ms === windowMs)?.label ?? '1m'
 }

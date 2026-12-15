@@ -55,7 +55,7 @@ function configuredUrl(): string | null {
   return typeof url === 'string' && url.trim().length > 0 ? url.trim() : null
 }
 
-function safeStreamUrl(raw: string): string | null {
+export function safeStreamUrl(raw: string): string | null {
   let url: URL
   try {
     url = new URL(raw)

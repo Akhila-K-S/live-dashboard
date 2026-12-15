@@ -7,6 +7,10 @@ export interface IngestResult {
   dropped: number
 }
 
+export function capEvents(events: LiveEvent[], bufferSize: number): LiveEvent[] {
+  return events.length > bufferSize ? events.slice(0, bufferSize) : events
+}
+
 export function ingestBatch(
   current: LiveEvent[],
   batch: readonly unknown[],

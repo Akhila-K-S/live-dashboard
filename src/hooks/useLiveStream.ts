@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { feedLabel, openStream, type StreamHandle } from '../services/streamClient.ts'
 import type { ConnectionDetail, ConnectionStatus, LiveEvent } from '../types/event.ts'
-import { ingestBatch } from '../utils/ingest.ts'
+import { capEvents, ingestBatch } from '../utils/ingest.ts'
 
 export interface LiveStream {
   status: ConnectionStatus
@@ -20,11 +20,6 @@ export interface LiveStream {
 export function useLiveStream(bufferSize: number, flushMs: number): LiveStream {
   const [status, setStatus] = useState<ConnectionStatus>('connecting')
   const [events, setEvents] = useState<LiveEvent[]>([])
-  const [bufferLimit, setBufferLimit] = useState(bufferSize)
-  if (bufferSize !== bufferLimit) {
-    setBufferLimit(bufferSize)
-    setEvents((current) => (current.length > bufferSize ? current.slice(0, bufferSize) : current))
-  }
   const [received, setReceived] = useState(0)
   const [dropped, setDropped] = useState(0)
   const [ready, setReady] = useState(false)
@@ -104,7 +99,7 @@ export function useLiveStream(bufferSize: number, flushMs: number): LiveStream {
 
   return {
     status,
-    events,
+    events: capEvents(events, bufferSize),
     received,
     dropped,
     feed: feedLabel(),

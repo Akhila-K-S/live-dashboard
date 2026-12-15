@@ -178,6 +178,8 @@ h1 {
   flex-wrap: wrap;
   gap: 12px 28px;
   align-items: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .controls fieldset {
@@ -188,6 +190,8 @@ h1 {
   margin: 0;
   padding: 0;
   border: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .controls legend {
@@ -508,6 +512,26 @@ svg {
 
   .connection-notice {
     text-align: left;
+  }
+
+  .controls {
+    display: grid;
+    gap: 14px;
+  }
+
+  .controls fieldset {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .controls legend {
+    flex-basis: 100%;
+    margin: 0 0 2px;
+  }
+
+  .controls .bar-button {
+    flex: 1 1 calc(33% - 8px);
+    text-align: center;
   }
 
   h1 {

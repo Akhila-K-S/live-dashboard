@@ -22,7 +22,7 @@ npm test
 ```text
 src/
 ├── components/   KpiCards, LiveChart, EventsList, ConnectionBar, FeedControls, Loading, FeedError
-├── hooks/        useLiveStream.ts
+├── hooks/        useLiveStream.ts, useDeskView.ts
 ├── services/     streamClient.ts
 ├── types/        event.ts
 ├── utils/        validate.ts, helpers.ts
