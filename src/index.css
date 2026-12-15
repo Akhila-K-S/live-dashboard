@@ -121,12 +121,14 @@ h1 {
 }
 
 .status-connecting .status-dot,
-.status-reconnecting .status-dot {
+.status-reconnecting .status-dot,
+.status-paused .status-dot {
   background: var(--amber);
 }
 
-.status-closed .status-dot {
+.status-error .status-dot {
   background: var(--danger);
+  box-shadow: 0 0 0 4px rgba(255, 107, 90, 0.16);
 }
 
 .connection-meta {
@@ -136,7 +138,7 @@ h1 {
   font-size: 12px;
 }
 
-.reconnect {
+.bar-button {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
@@ -145,18 +147,62 @@ h1 {
   cursor: pointer;
 }
 
-.reconnect:hover:not(:disabled) {
+.bar-button:hover:not(:disabled) {
   border-color: var(--live);
 }
 
-.reconnect:focus-visible {
+.bar-button:focus-visible {
   outline: 2px solid var(--live);
   outline-offset: 2px;
 }
 
-.reconnect:disabled {
+.bar-button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.connection-notice {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--amber);
+  font-size: 13px;
+  text-align: right;
+}
+
+.connection-notice.is-error {
+  color: var(--danger);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+}
+
+.controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.controls legend {
+  margin-right: 4px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.controls button[aria-pressed='true'] {
+  border-color: var(--live);
+  color: #14210a;
+  background: var(--live);
 }
 
 main {
@@ -309,9 +355,30 @@ svg {
   overflow: auto;
 }
 
+.events-virtual {
+  position: relative;
+  height: 460px;
+}
+
 .events li {
-  padding: 12px 0;
+  height: 84px;
+  box-sizing: border-box;
+  padding: 10px 0 0;
   border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.events-spacer {
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.event-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 .event-top {
@@ -377,6 +444,23 @@ svg {
   margin-bottom: 14px;
 }
 
+.feed-error {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+}
+
+.feed-error h2 {
+  color: var(--danger);
+  font-size: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.feed-error p:last-child {
+  color: var(--muted);
+}
+
 .skeleton span {
   display: block;
   min-height: 108px;
@@ -420,6 +504,10 @@ svg {
 
   .connection {
     justify-content: flex-start;
+  }
+
+  .connection-notice {
+    text-align: left;
   }
 
   h1 {

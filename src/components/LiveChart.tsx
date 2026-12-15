@@ -1,8 +1,10 @@
+import { memo } from 'react'
 import type { ChartPoint } from '../types/event.ts'
 import { formatClock } from '../utils/helpers.ts'
 
 interface LiveChartProps {
   series: ChartPoint[]
+  caption: string
 }
 
 const WIDTH = 640
@@ -23,20 +25,18 @@ function pathFor(values: number[], max: number): string {
     .join(' ')
 }
 
-export function LiveChart({ series }: LiveChartProps) {
-  const orders = series.map((point) => point.orders)
-  const exceptions = series.map((point) => point.exceptions)
-  const max = Math.max(1, ...orders, ...exceptions)
-  const orderPath = pathFor(orders, max)
-  const exceptionPath = pathFor(exceptions, max)
+export const LiveChart = memo(function LiveChart({ series, caption }: LiveChartProps) {
+  const counts = series.map((point) => point.count)
+  const max = Math.max(1, ...counts)
+  const line = pathFor(counts, max)
   const innerH = HEIGHT - PAD.top - PAD.bottom
   const baseline = PAD.top + innerH
   const lastX = WIDTH - PAD.right
-  const area = `${orderPath} L ${lastX.toFixed(1)} ${baseline} L ${PAD.left} ${baseline} Z`
+  const area = `${line} L ${lastX.toFixed(1)} ${baseline} L ${PAD.left} ${baseline} Z`
   const latest = series[series.length - 1]
   const summary = latest
-    ? `Orders and exceptions over the last minute. Latest bucket: ${latest.orders} orders, ${latest.exceptions} exceptions.`
-    : 'Orders and exceptions over the last minute.'
+    ? `${caption}. Latest bucket: ${latest.count} events.`
+    : caption
 
   const ticks = [series[0], series[Math.floor(series.length / 2)], series[series.length - 1]].filter(
     (point): point is ChartPoint => point !== undefined,
@@ -47,16 +47,12 @@ export function LiveChart({ series }: LiveChartProps) {
       <header className="panel-head">
         <div>
           <h2 id="chart-title">Lane traffic</h2>
-          <p>Orders and exceptions, 5-second buckets</p>
+          <p>{caption}</p>
         </div>
         <ul className="legend">
           <li>
             <span className="swatch swatch-orders" aria-hidden="true" />
-            Orders
-          </li>
-          <li>
-            <span className="swatch swatch-exceptions" aria-hidden="true" />
-            Exceptions
+            Events
           </li>
         </ul>
       </header>
@@ -73,8 +69,7 @@ export function LiveChart({ series }: LiveChartProps) {
           )
         })}
         <path className="area-orders" d={area} />
-        <path className="line-orders" d={orderPath} />
-        <path className="line-exceptions" d={exceptionPath} />
+        <path className="line-orders" d={line} />
       </svg>
       <div className="axis-row">
         {ticks.map((point) => (
@@ -82,24 +77,22 @@ export function LiveChart({ series }: LiveChartProps) {
         ))}
       </div>
       <table className="sr-only">
-        <caption>Orders and exceptions by bucket</caption>
+        <caption>{caption}</caption>
         <thead>
           <tr>
             <th>Time</th>
-            <th>Orders</th>
-            <th>Exceptions</th>
+            <th>Events</th>
           </tr>
         </thead>
         <tbody>
           {series.map((point) => (
             <tr key={point.t}>
               <td>{formatClock(point.t)}</td>
-              <td>{point.orders}</td>
-              <td>{point.exceptions}</td>
+              <td>{point.count}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </section>
   )
-}
+})

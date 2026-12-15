@@ -2,7 +2,13 @@ export const EVENT_TYPES = ['order', 'scan', 'delay', 'exception'] as const
 
 export type EventType = (typeof EVENT_TYPES)[number]
 
-export type ConnectionStatus = 'connecting' | 'live' | 'reconnecting' | 'closed'
+export type ConnectionStatus = 'connecting' | 'live' | 'paused' | 'reconnecting' | 'error'
+
+export interface ConnectionDetail {
+  attempt: number
+  retryInMs: number | null
+  message: string
+}
 
 export interface LiveEvent {
   id: string
@@ -22,6 +28,5 @@ export interface KpiSnapshot {
 
 export interface ChartPoint {
   t: number
-  orders: number
-  exceptions: number
+  count: number
 }

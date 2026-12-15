@@ -1,16 +1,27 @@
-import type { KpiSnapshot } from '../types/event.ts'
+import { memo } from 'react'
 import { formatCurrency, formatPercent } from '../utils/helpers.ts'
 
 interface KpiCardsProps {
-  kpis: KpiSnapshot
+  throughput: number
+  volume: number
+  exceptionRate: number
+  activeLanes: number
+  windowLabel: string
 }
 
-export function KpiCards({ kpis }: KpiCardsProps) {
+export const KpiCards = memo(function KpiCards({
+  throughput,
+  volume,
+  exceptionRate,
+  activeLanes,
+  windowLabel,
+}: KpiCardsProps) {
+  const range = `in the last ${windowLabel}`
   const cards = [
-    { label: 'Throughput', value: String(kpis.throughput), hint: 'Events in the last minute' },
-    { label: 'Order value', value: formatCurrency(kpis.volume), hint: 'Booked in the last minute' },
-    { label: 'Exception rate', value: formatPercent(kpis.exceptionRate), hint: 'Exceptions divided by events' },
-    { label: 'Active lanes', value: String(kpis.activeLanes), hint: 'Lanes with recent traffic' },
+    { label: 'Throughput', value: String(throughput), hint: `Events ${range}` },
+    { label: 'Order value', value: formatCurrency(volume), hint: `Booked ${range}` },
+    { label: 'Exception rate', value: formatPercent(exceptionRate), hint: 'Exceptions divided by events' },
+    { label: 'Active lanes', value: String(activeLanes), hint: `Lanes with traffic ${range}` },
   ]
 
   return (
@@ -24,4 +35,4 @@ export function KpiCards({ kpis }: KpiCardsProps) {
       ))}
     </section>
   )
-}
+})

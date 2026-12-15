@@ -1,7 +1,11 @@
-export function Loading() {
+interface LoadingProps {
+  message?: string
+}
+
+export function Loading({ message = 'Connecting to the lane feed…' }: LoadingProps) {
   return (
     <div className="loading" role="status" aria-live="polite">
-      <p>Connecting to the lane feed…</p>
+      <p>{message}</p>
       <div className="skeleton kpis" aria-hidden="true">
         <span />
         <span />
